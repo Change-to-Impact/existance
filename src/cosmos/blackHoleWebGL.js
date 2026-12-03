@@ -154,8 +154,8 @@ void main() {
 
   vec2 fragCoord = vUv * uResolution;
   float minDim = min(uResolution.x, uResolution.y);
-  // Placed slightly below vertical midpoint in Act V so headline stays crisp above the arch
-  float centerY = mix(0.415, 0.50, uSwallow);
+  // Placed cleanly in the lower-middle visual stage with clear margin from top headline & bottom whisper
+  float centerY = mix(0.435, 0.50, uSwallow);
   vec2 uv = (fragCoord - vec2(uResolution.x * 0.5, uResolution.y * centerY)) / minDim;
 
   // Cinematic subtle tilt
@@ -167,7 +167,7 @@ void main() {
   // Camera zooms gracefully from cosmic panorama into the Event Horizon during Act VI
   float appearZoom = mix(1.36, 1.0, smoothstep(0.0, 1.0, uAppear));
   float swallowCurve = uSwallow * sqrt(max(uSwallow, 0.0001));
-  float camDist = mix(17.8 * appearZoom, 1.12, swallowCurve);
+  float camDist = mix(19.4 * appearZoom, 1.12, swallowCurve);
   float camElev = mix(2.35, 0.12, uSwallow) + uParallax.y * 1.15 * (1.0 - uSwallow * 0.78);
   float camYaw = uParallax.x * 0.75 * (1.0 - uSwallow * 0.78);
 

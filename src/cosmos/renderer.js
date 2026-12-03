@@ -6,12 +6,12 @@ export function getBlackHoleMetrics(p, W, H) {
   const fadeOut = 1 - smoothstep(0.89, 0.925, p);
   const minDim = Math.min(W, H);
 
-  const baseR = minDim * 0.165;
+  const baseR = minDim * 0.152;
   const maxSwallowR = Math.hypot(W, H) * 0.78;
   const radius = lerp(baseR * appear, maxSwallowR, Math.pow(swallow, 2.0));
 
   const cx = W * 0.5;
-  const cy = H * lerp(0.585, 0.5, swallow);
+  const cy = H * lerp(0.565, 0.5, swallow);
   const gravityStrength = smoothstep(0.59, 0.70, p) * (1 - smoothstep(0.855, 0.90, p));
 
   return {

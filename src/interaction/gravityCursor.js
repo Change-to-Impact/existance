@@ -139,21 +139,26 @@ export function updateAndDrawGravityCursor({
   }
   ctx.restore();
 
-  // Telemetry & whisper feedback
+  // Telemetry & whisper feedback (only mutate DOM when text/state actually changes)
   if (bh.gravityStrength > 0.08 && !dreamMode) {
     telemetryEl.classList.add('visible');
-    telemetryEl.textContent = pointer.isCaptured
+    const nextTelemetry = pointer.isCaptured
       ? '1.00 c · ERFASST'
       : `Anziehung · ${(pointer.pull * 0.96).toFixed(2)} c`;
+    if (telemetryEl.textContent !== nextTelemetry) {
+      telemetryEl.textContent = nextTelemetry;
+    }
   } else {
     telemetryEl.classList.remove('visible');
   }
 
   if (pointer.isCaptured && gravActive) {
-    whisperEl.textContent = 'Vom Kraftfeld erfasst — ziehe weit zurück, um zu entkommen, oder gleite tiefer hinein.';
+    const msg = 'Vom Kraftfeld erfasst — ziehe weit zurück, um zu entkommen, oder gleite tiefer hinein.';
+    if (whisperEl.textContent !== msg) whisperEl.textContent = msg;
     whisperEl.classList.add('visible');
   } else if (pointer.pull > 0.35 && gravActive) {
-    whisperEl.textContent = 'Die Schwerkraft zieht an deinem Zeiger…';
+    const msg = 'Die Schwerkraft zieht an deinem Zeiger…';
+    if (whisperEl.textContent !== msg) whisperEl.textContent = msg;
     whisperEl.classList.add('visible');
   } else {
     whisperEl.classList.remove('visible');
