@@ -44,8 +44,10 @@
 
   /* Layer Stack */
   --z-canvas: 1;
-  --z-atmosphere: 2;
-  --z-track: 3;
+  --z-blackhole: 2;
+  --z-cursor: 3;
+  --z-atmosphere: 4;
+  --z-track: 5;
   --z-story: 10;
   --z-cue: 12;
   --z-whisper: 18;

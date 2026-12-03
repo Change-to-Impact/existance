@@ -17,6 +17,7 @@ const DEPLOY_FILES = [
   'src/cosmos/sprites.js',
   'src/cosmos/worldData.js',
   'src/cosmos/renderer.js',
+  'src/cosmos/blackHoleWebGL.js',
   'src/interaction/gravityCursor.js'
 ];
 

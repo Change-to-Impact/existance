@@ -21,7 +21,7 @@ export function updateAndDrawGravityCursor({
   whisperEl
 }) {
   const gravActive = bh.gravityStrength > 0.04 && !pointer.overUI && !dreamMode;
-  const influenceRadius = Math.min(W, H) * 0.52;
+  const influenceRadius = Math.min(W, H) * 0.62;
   const horizonR = Math.max(24, bh.radius);
 
   let targetX = pointer.rawX;
@@ -33,20 +33,20 @@ export function updateAndDrawGravityCursor({
     const dy = bh.cy - pointer.rawY;
     const dist = Math.hypot(dx, dy);
 
-    if (!pointer.isCaptured && dist < horizonR * 1.42) {
+    if (!pointer.isCaptured && dist < horizonR * 1.18) {
       pointer.isCaptured = true;
       pointer.captureAngle = Math.atan2(pointer.curY - bh.cy, pointer.curX - bh.cx);
-    } else if (pointer.isCaptured && dist > horizonR * 2.55) {
+    } else if (pointer.isCaptured && dist > horizonR * 2.15) {
       pointer.isCaptured = false;
       pointer.releaseFlash = 1.0;
     }
 
     if (pointer.isCaptured) {
       pull = 1.0;
-      pointer.captureAngle += dt * 3.4;
-      const orbitR = horizonR * 1.12;
+      pointer.captureAngle += dt * 3.2;
+      const orbitR = horizonR * 1.05;
       targetX = bh.cx + Math.cos(pointer.captureAngle) * orbitR;
-      targetY = bh.cy + Math.sin(pointer.captureAngle) * orbitR * 0.92;
+      targetY = bh.cy + Math.sin(pointer.captureAngle) * orbitR * 0.94;
     } else if (dist < influenceRadius) {
       const prox = clamp(1 - (dist - horizonR) / Math.max(1, influenceRadius - horizonR), 0, 1);
       pull = Math.pow(prox, 1.65) * bh.gravityStrength;

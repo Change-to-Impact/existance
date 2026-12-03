@@ -50,6 +50,30 @@ body.custom-cursor-active [role="button"] {
   touch-action: pan-y;
 }
 
+/* GPU-Raymarched Relativistic Black Hole Layer */
+#blackhole-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: var(--z-blackhole);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s linear;
+}
+
+/* Foreground Gravitational Cursor & Infalling Light Sparks */
+#cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+}
+
 /* Subtle Depth Grain & Vignette */
 .grain-overlay {
   position: fixed;
@@ -302,7 +326,7 @@ body.custom-cursor-active [role="button"] {
 }
 
 .chapter-card.offset-top {
-  top: clamp(78px, 12vh, 130px);
+  top: clamp(58px, 8.2vh, 92px);
 }
 
 .chapter-card.offset-bottom {

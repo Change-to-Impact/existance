@@ -3,10 +3,17 @@ import { CosmicAudio } from './audio/cosmicAudio.js';
 import { createSpriteCache } from './cosmos/sprites.js';
 import { createWorldData, spawnDreamBloom } from './cosmos/worldData.js';
 import { getBlackHoleMetrics, renderCosmosFrame } from './cosmos/renderer.js';
+import { BlackHoleWebGL } from './cosmos/blackHoleWebGL.js';
 import { updateAndDrawGravityCursor } from './interaction/gravityCursor.js';
 
 const canvas = document.getElementById('cosmos-canvas');
 const ctx = canvas.getContext('2d', { alpha: false });
+
+const blackholeCanvas = document.getElementById('blackhole-canvas');
+const blackHoleGL = new BlackHoleWebGL(blackholeCanvas);
+
+const cursorCanvas = document.getElementById('cursor-canvas');
+const cursorCtx = cursorCanvas.getContext('2d', { alpha: true });
 
 const cycleIndicator = document.getElementById('cycle-indicator');
 const phaseIndicator = document.getElementById('phase-indicator');
@@ -48,11 +55,20 @@ function resize() {
   W = window.innerWidth;
   H = window.innerHeight;
   DPR = Math.min(window.devicePixelRatio || 1, 2);
+
   canvas.width = Math.round(W * DPR);
   canvas.height = Math.round(H * DPR);
   canvas.style.width = `${W}px`;
   canvas.style.height = `${H}px`;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  cursorCanvas.width = Math.round(W * DPR);
+  cursorCanvas.height = Math.round(H * DPR);
+  cursorCanvas.style.width = `${W}px`;
+  cursorCanvas.style.height = `${H}px`;
+  cursorCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  blackHoleGL.resize(W, H, DPR);
 }
 resize();
 window.addEventListener('resize', resize);
@@ -80,6 +96,8 @@ const pointer = {
   isTouching: false
 };
 
+let parallaxX = 0;
+let parallaxY = 0;
 let targetProgress = 0;
 let smoothProgress = 0;
 let cycleCount = 1;
@@ -142,7 +160,6 @@ window.addEventListener('pointerleave', () => {
   pointer.isCaptured = false;
 });
 
-// Sound toggle & keyboard shortcut (M)
 function toggleSound() {
   const on = audio.toggle();
   soundToggle.setAttribute('aria-pressed', String(on));
@@ -159,7 +176,6 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Phase rail navigation
 railItems.forEach((btn) => {
   btn.addEventListener('click', () => {
     if (dreamMode) setDreamMode(false);
@@ -233,7 +249,7 @@ let lastTime = performance.now();
 let elapsed = 0;
 
 function tick(now) {
-  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  const dt = clamp((now - lastTime) / 1000, 0, 0.05);
   lastTime = now;
   elapsed += dt;
 
@@ -242,6 +258,13 @@ function tick(now) {
   if (Math.abs(targetProgress - smoothProgress) < 0.0001) {
     smoothProgress = targetProgress;
   }
+
+  // Smooth 3D camera parallax following pointer position for immense spatial depth
+  const targetPX = pointer.active ? (pointer.rawX / Math.max(1, W) - 0.5) * 2 : 0;
+  const targetPY = pointer.active ? (pointer.rawY / Math.max(1, H) - 0.5) * 2 : 0;
+  const pFactor = 1 - Math.exp(-3.2 * dt);
+  parallaxX = lerp(parallaxX, targetPX, pFactor);
+  parallaxY = lerp(parallaxY, targetPY, pFactor);
 
   for (let i = 0; i < world.dreamBlooms.length; i++) {
     const b = world.dreamBlooms[i];
@@ -257,6 +280,7 @@ function tick(now) {
   const effectiveP = dreamMode ? 1.0 : smoothProgress;
   const bh = getBlackHoleMetrics(effectiveP, W, H);
 
+  // Layer 1: Background stars, stardust, solar systems, spiral galaxy, Act VII rebirth
   renderCosmosFrame({
     ctx,
     W,
@@ -267,11 +291,28 @@ function tick(now) {
     world,
     sprites,
     pointer,
-    dreamMode
+    dreamMode,
+    useWebGLBlackHole: blackHoleGL.supported
   });
 
+  // Layer 2: True GPU-raymarched Schwarzschild Black Hole
+  if (blackHoleGL.supported) {
+    blackHoleGL.render({
+      t: elapsed,
+      bh,
+      parallaxX,
+      parallaxY,
+      cursorNormX: pointer.curX / Math.max(1, W),
+      cursorNormY: pointer.curY / Math.max(1, H),
+      cursorPull: pointer.pull,
+      isCaptured: pointer.isCaptured
+    });
+  }
+
+  // Layer 3: Foreground gravitational cursor, tension tether & light-matter bleed sparks
+  cursorCtx.clearRect(0, 0, W, H);
   updateAndDrawGravityCursor({
-    ctx,
+    ctx: cursorCtx,
     W,
     H,
     dt,

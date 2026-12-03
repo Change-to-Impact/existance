@@ -6,12 +6,12 @@ export function getBlackHoleMetrics(p, W, H) {
   const fadeOut = 1 - smoothstep(0.89, 0.925, p);
   const minDim = Math.min(W, H);
 
-  const baseR = minDim * 0.115;
-  const maxSwallowR = Math.hypot(W, H) * 0.72;
-  const radius = lerp(baseR * appear, maxSwallowR, Math.pow(swallow, 2.2));
+  const baseR = minDim * 0.165;
+  const maxSwallowR = Math.hypot(W, H) * 0.78;
+  const radius = lerp(baseR * appear, maxSwallowR, Math.pow(swallow, 2.0));
 
   const cx = W * 0.5;
-  const cy = H * lerp(0.55, 0.5, swallow);
+  const cy = H * lerp(0.585, 0.5, swallow);
   const gravityStrength = smoothstep(0.59, 0.70, p) * (1 - smoothstep(0.855, 0.90, p));
 
   return {
@@ -23,7 +23,7 @@ export function getBlackHoleMetrics(p, W, H) {
     cx,
     cy,
     gravityStrength,
-    einsteinR: radius * 1.55
+    einsteinR: radius * 1.48
   };
 }
 
@@ -58,7 +58,19 @@ function applyLensing(x, y, bh) {
   };
 }
 
-export function renderCosmosFrame({ ctx, W, H, t, p, bh, world, sprites, pointer, dreamMode }) {
+export function renderCosmosFrame({
+  ctx,
+  W,
+  H,
+  t,
+  p,
+  bh,
+  world,
+  sprites,
+  pointer,
+  dreamMode,
+  useWebGLBlackHole = false
+}) {
   // Deep obsidian background (subtle cool shift only in Act VII rebirth)
   if (p > 0.935) {
     const dT = smoothstep(0.935, 1.0, p);
@@ -76,7 +88,9 @@ export function renderCosmosFrame({ ctx, W, H, t, p, bh, world, sprites, pointer
   drawStardust(ctx, W, H, t, p, world.dustParticles, sprites, pointer);
   drawSolarSystems(ctx, W, H, t, p, world.solarSystems, sprites);
   drawGalaxy(ctx, W, H, t, p, bh, world.galaxyStars, sprites);
-  drawBlackHole(ctx, t, bh, world.diskParticles);
+  if (!useWebGLBlackHole) {
+    drawBlackHole(ctx, t, bh, world.diskParticles);
+  }
   drawNewDream(ctx, W, H, t, p, world.dreamFilaments, world.dreamBlooms, sprites, dreamMode);
 }
 
