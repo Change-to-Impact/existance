@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DEPLOY_FILES = [
   'index.html',
   'vercel.json',
-  'public/favicon.svg',
+  'assets/favicon.svg',
   'styles/tokens.css',
   'styles/main.css',
   'src/main.js',
