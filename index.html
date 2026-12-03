@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ereignishorizont — Vom Nichts zum neuen Traum</title>
+  <meta name="description" content="Eine interaktive Reise durch Raum und Zeit: Vom puren Schwarz über Sternenstaub, Sonnen, Planeten und eine Galaxie bis in das Kraftfeld eines schwarzen Lochs — und darüber hinaus." />
+  <meta property="og:title" content="Ereignishorizont — Vom Nichts zum neuen Traum" />
+  <meta property="og:description" content="Vom reinen Nichts über Sternenstaub, Galaxien und ein schwarzes Loch bis zu einem neuen Anfang." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#020204" />
+  <link rel="icon" type="image/svg+xml" href="/public/favicon.svg" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <canvas id="cosmos-canvas" aria-label="Interaktive kosmische Reise vom Nichts über Galaxien und ein schwarzes Loch bis zu einem neuen Anfang"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <header id="hud-header">
+    <div class="hud-brand">
+      <span id="cycle-indicator" class="hud-cycle">Zyklus I</span>
+      <span id="phase-indicator" class="hud-phase">I · Das Nichts</span>
+    </div>
+    <div class="hud-controls">
+      <span id="gravity-telemetry" class="telemetry-readout" aria-live="polite">Anziehung · 0.00 c</span>
+      <button id="sound-toggle" class="hud-btn" type="button" aria-pressed="false" aria-label="Klanglandschaft umschalten">
+        <span class="sound-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span id="sound-label">Klang</span>
+      </button>
+    </div>
+  </header>
+
+  <nav id="phase-rail" aria-label="Kapitel der kosmischen Reise">
+    <button class="rail-item active" type="button" data-target="0.00" id="rail-0">
+      <span class="rail-label">Das Nichts</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" type="button" data-target="0.18" id="rail-1">
+      <span class="rail-label">Sternenstaub</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" type="button" data-target="0.36" id="rail-2">
+      <span class="rail-label">Sonnen &amp; Welten</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" type="button" data-target="0.54" id="rail-3">
+      <span class="rail-label">Die Galaxie</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" type="button" data-target="0.72" id="rail-4">
+      <span class="rail-label">Das Schwarze Loch</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" type="button" data-target="0.88" id="rail-5">
+      <span class="rail-label">Ereignishorizont</span>
+      <span class="rail-tick"></span>
+    </button>
+    <button class="rail-item" type="button" data-target="1.00" id="rail-6">
+      <span class="rail-label">Neuer Traum</span>
+      <span class="rail-tick"></span>
+    </button>
+  </nav>
+
+  <main id="story-stage">
+    <section class="chapter-card" id="chapter-0" data-start="0.00" data-peak="0.03" data-end="0.13">
+      <span class="chapter-numeral">I · Das Nichts</span>
+      <h1 class="chapter-title hero-title">Im Anfang ist kein Licht.</h1>
+      <p class="chapter-copy">
+        Nur tiefes, stilles Schwarz. Kein Oben, kein Unten, kein Maß für Zeit — nur der leise Atem einer noch ungeschriebenen Welt.
+      </p>
+    </section>
+
+    <section class="chapter-card" id="chapter-1" data-start="0.12" data-peak="0.20" data-end="0.29">
+      <span class="chapter-numeral">II · Sternenstaub</span>
+      <h2 class="chapter-title">Ein Flüstern aus Staub</h2>
+      <p class="chapter-copy">
+        Aus dem reinen Nichts lösen sich erste Funken. Feinster Sternenstaub treibt durch das Dunkel — kaum mehr als ein Gedanke, getrieben von einer unsichtbaren Sehnsucht nach Nähe.
+      </p>
+    </section>
+
+    <section class="chapter-card offset-top" id="chapter-2" data-start="0.28" data-peak="0.37" data-end="0.46">
+      <span class="chapter-numeral">III · Entstehung</span>
+      <h2 class="chapter-title">Sonnen zünden, Welten kreisen</h2>
+      <p class="chapter-copy">
+        Staub findet Staub. Druck wird zu Feuer. Junge Sonnen erwachen im Raum, und um ihr warmes Licht formieren sich Planeten auf stillen, leuchtenden Bahnen.
+      </p>
+    </section>
+
+    <section class="chapter-card offset-top" id="chapter-3" data-start="0.45" data-peak="0.54" data-end="0.63">
+      <span class="chapter-numeral">IV · Die Galaxie</span>
+      <h2 class="chapter-title">Eine Spirale aus Licht und Zeit</h2>
+      <p class="chapter-copy">
+        Milliarden Feuer verweben sich zu einer einzigen, majestätischen Bewegung. Eine Galaxie — weit, geordnet, scheinbar ewig.
+      </p>
+      <p class="chapter-whisper">Doch alles ist endlich.</p>
+    </section>
+
+    <section class="chapter-card offset-top" id="chapter-4" data-start="0.63" data-peak="0.73" data-end="0.83">
+      <span class="chapter-numeral">V · Das Kraftfeld</span>
+      <h2 class="chapter-title">Der Ruf der Singularität</h2>
+      <p class="chapter-copy">
+        Die Schwerkraft biegt das Licht, zerreißt die Bahnen der Sterne und dehnt die Zeit zu Glas. Selbst dein Zeiger spürt den Sog, wenn du dich dem Rand zu nahe wagst.
+      </p>
+    </section>
+
+    <section class="chapter-card" id="chapter-5" data-start="0.84" data-peak="0.885" data-end="0.935">
+      <span class="chapter-numeral">VI · Ereignishorizont</span>
+      <h2 class="chapter-title">Am Ende ist wieder der Anfang.</h2>
+      <p class="chapter-copy">
+        Nichts.
+      </p>
+      <p class="chapter-whisper delayed-whisper" id="horizon-second-thought">
+        ...oder doch etwas?
+      </p>
+    </section>
+
+    <section class="chapter-card offset-bottom" id="chapter-6" data-start="0.935" data-peak="0.985" data-end="1.05">
+      <span class="chapter-numeral">VII · Jenseits des Horizonts</span>
+      <h2 class="chapter-title">Ein neuer Anfang. Ein neuer Traum.</h2>
+      <p class="chapter-copy">
+        Hinter der tiefsten Dunkelheit endet kein Weg — er wendet sich. Berühre den Raum, um neue Funken zu säen, oder kehre zurück an den Ursprung.
+      </p>
+      <div class="rebirth-actions">
+        <button id="enter-dream-btn" class="dream-btn dream-btn-primary" type="button">Neuen Traum formen</button>
+        <button id="restart-cycle-btn" class="dream-btn dream-btn-secondary" type="button">Kreislauf neu beginnen</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="scroll-cue" aria-hidden="true">
+    <span class="scroll-cue-text">Hinabgleiten</span>
+    <span class="scroll-cue-line"></span>
+  </div>
+
+  <div id="gravity-whisper" aria-live="polite"></div>
+
+  <div id="dream-mode-bar" role="region" aria-label="Traum-Modus Steuerung">
+    <span class="dream-mode-hint">Klicke oder ziehe, um neue Sterne zu säen</span>
+    <button id="exit-dream-btn" class="hud-btn" type="button">Zurück</button>
+  </div>
+
+  <div id="progress-line" aria-hidden="true"></div>
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
